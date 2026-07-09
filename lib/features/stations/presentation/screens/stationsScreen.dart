@@ -5,7 +5,7 @@ import '../../../../core/theme/appTheme.dart';
 import '../controllers/stationsProvider.dart';
 import '../widgets/stationCard.dart';
 import 'package:radio_app/features/player/presentation/controllers/playerController.dart';
-import 'package:radio_app/features/player/presentation/widgets/miniPlayer.dart';
+import 'package:radio_app/features/favorites/presentation/controllers/favoritesController.dart';
 
 class StationsScreen extends ConsumerWidget {
   const StationsScreen({super.key});
@@ -13,6 +13,8 @@ class StationsScreen extends ConsumerWidget {
 @override
 Widget build(BuildContext context, WidgetRef ref) {
   final stationsAsync = ref.watch(topStationsProvider);
+  final favoritesAsync = ref.watch(favoritesControllerProvider);
+  final favoriteStations = favoritesAsync.value ?? [];
 
   return Scaffold(
     body: SafeArea(
@@ -67,6 +69,14 @@ Widget build(BuildContext context, WidgetRef ref) {
 
                             return StationCard(
                               station: station,
+                              isFavorite: favoriteStations.any(
+                                (favorite) => favorite.id == station.id,
+                              ),
+                              onFavoritePressed: () {
+                                ref
+                                    .read(favoritesControllerProvider.notifier)
+                                    .toggleFavorite(station);
+                              },
                               onTap: () {
                                 ref
                                     .read(playerControllerProvider.notifier)
@@ -82,7 +92,6 @@ Widget build(BuildContext context, WidgetRef ref) {
               ),
             ),
           ),
-          const MiniPlayer(),
         ],
       ),
     ),

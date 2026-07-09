@@ -7,11 +7,15 @@ import '../../models/radioStation.dart';
 class StationCard extends StatelessWidget {
   final RadioStation station;
   final VoidCallback onTap;
+  final bool isFavorite;
+  final VoidCallback onFavoritePressed;
 
   const StationCard({
     super.key,
     required this.station,
     required this.onTap,
+    required this.isFavorite,
+    required this.onFavoritePressed,
   });
 
   @override
@@ -65,18 +69,24 @@ class StationCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 8),
               Column(
                 children: [
+                  IconButton(
+                    onPressed: onFavoritePressed,
+                    icon: Icon(
+                      isFavorite
+                          ? Icons.favorite_rounded
+                          : Icons.favorite_border_rounded,
+                      color: isFavorite
+                          ? Colors.pinkAccent
+                          : AppTheme.textSecondary,
+                    ),
+                  ),
                   const Icon(
                     Icons.play_circle_fill_rounded,
                     color: AppTheme.primaryLight,
                     size: 34,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${station.votes}',
-                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
               ),

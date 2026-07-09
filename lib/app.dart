@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'core/theme/appTheme.dart';
-import 'features/stations/presentation/screens/stationsScreen.dart';
+import 'features/home/presentation/screens/mainShell.dart';
 
 class RadioApp extends StatelessWidget {
   const RadioApp({super.key});
@@ -12,7 +12,7 @@ class RadioApp extends StatelessWidget {
       title: 'Wave Radio',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      home: const StationsScreen(),
+      home: const MainShell(),
     );
   }
 }
