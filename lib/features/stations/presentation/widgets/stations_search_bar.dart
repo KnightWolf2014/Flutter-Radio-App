@@ -71,20 +71,18 @@ class _StationSearchBarState extends ConsumerState<StationSearchBar> {
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(22),
                 borderSide: BorderSide(
-                  color: Colors.white.withOpacity(0.08),
+                  color: Colors.white.withValues(alpha: 0.08),
                 ),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(22),
                 borderSide: BorderSide(
-                  color: Colors.white.withOpacity(0.08),
+                  color: Colors.white.withValues(alpha: 0.08),
                 ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(22),
-                borderSide: const BorderSide(
-                  color: AppTheme.primaryLight,
-                ),
+                borderSide: const BorderSide(color: AppTheme.primaryLight),
               ),
             ),
           ),
@@ -115,7 +113,7 @@ class _StationSearchBarState extends ConsumerState<StationSearchBar> {
                   ),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? AppTheme.primary.withOpacity(0.18)
+                        ? AppTheme.primary.withValues(alpha: 0.18)
                         : Colors.transparent,
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -125,8 +123,9 @@ class _StationSearchBarState extends ConsumerState<StationSearchBar> {
                       color: isSelected
                           ? AppTheme.primaryLight
                           : AppTheme.textPrimary,
-                      fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
                     ),
                   ),
                 ),
@@ -135,18 +134,16 @@ class _StationSearchBarState extends ConsumerState<StationSearchBar> {
           },
           child: Container(
             height: 56,
-            constraints: const BoxConstraints(
-              minWidth: 64,
-            ),
+            constraints: const BoxConstraints(minWidth: 64),
             padding: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
               color: isWorldwide
                   ? AppTheme.card
-                  : AppTheme.primary.withOpacity(0.18),
+                  : AppTheme.primary.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(22),
               border: Border.all(
                 color: isWorldwide
-                    ? Colors.white.withOpacity(0.08)
+                    ? Colors.white.withValues(alpha: 0.08)
                     : AppTheme.primaryLight,
               ),
             ),
@@ -156,9 +153,7 @@ class _StationSearchBarState extends ConsumerState<StationSearchBar> {
               children: [
                 Text(
                   selectedCountry.emoji,
-                  style: const TextStyle(
-                    fontSize: 22,
-                  ),
+                  style: const TextStyle(fontSize: 22),
                 ),
                 const SizedBox(width: 4),
                 Icon(

@@ -13,9 +13,5 @@ Future<void> main() async {
     androidNotificationOngoing: true,
   );
 
-  runApp(
-    const ProviderScope(
-      child: RadioApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: RadioApp()));
 }

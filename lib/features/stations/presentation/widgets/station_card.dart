@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../../models/radio_station.dart';
+import 'package:radio_app/core/theme/app_theme.dart';
+import 'package:radio_app/features/stations/models/radio_station.dart';
 
 class StationCard extends StatelessWidget {
   final RadioStation station;
@@ -62,8 +62,8 @@ class StationCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppTheme.primaryLight,
-                            ),
+                          color: AppTheme.primaryLight,
+                        ),
                       ),
                     ],
                   ],
@@ -101,9 +101,7 @@ class StationCard extends StatelessWidget {
 class _StationLogo extends StatelessWidget {
   final String imageUrl;
 
-  const _StationLogo({
-    required this.imageUrl,
-  });
+  const _StationLogo({required this.imageUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +111,7 @@ class _StationLogo extends StatelessWidget {
       width: 58,
       height: 58,
       decoration: BoxDecoration(
-        color: AppTheme.primary.withOpacity(0.16),
+        color: AppTheme.primary.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(18),
       ),
       clipBehavior: Clip.antiAlias,
@@ -121,11 +119,9 @@ class _StationLogo extends StatelessWidget {
           ? CachedNetworkImage(
               imageUrl: imageUrl,
               fit: BoxFit.cover,
-              errorWidget: (_, __, ___) => const Icon(
-                Icons.radio_rounded,
-                color: AppTheme.primaryLight,
-              ),
-              placeholder: (_, __) => const Center(
+              errorWidget: (context, url, error) =>
+                  const Icon(Icons.radio_rounded, color: AppTheme.primaryLight),
+              placeholder: (context, url) => const Center(
                 child: SizedBox(
                   width: 18,
                   height: 18,
@@ -133,10 +129,7 @@ class _StationLogo extends StatelessWidget {
                 ),
               ),
             )
-          : const Icon(
-              Icons.radio_rounded,
-              color: AppTheme.primaryLight,
-            ),
+          : const Icon(Icons.radio_rounded, color: AppTheme.primaryLight),
     );
   }
 }

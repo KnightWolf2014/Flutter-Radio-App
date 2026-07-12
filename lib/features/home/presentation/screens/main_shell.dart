@@ -23,10 +23,7 @@ class _MainShellState extends State<MainShell> {
           Expanded(
             child: IndexedStack(
               index: _selectedIndex,
-              children: const [
-                StationsScreen(),
-                FavoritesScreen(),
-              ],
+              children: const [StationsScreen(), FavoritesScreen()],
             ),
           ),
           const AnimatedSwitcher(
