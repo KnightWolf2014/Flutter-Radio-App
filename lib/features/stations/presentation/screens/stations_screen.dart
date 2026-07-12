@@ -31,11 +31,7 @@ Widget build(BuildContext context, WidgetRef ref) {
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
               sliver: SliverToBoxAdapter(
-                child: _Header(
-                  onRefresh: () {
-                    ref.invalidate(stationsProvider);
-                  },
-                ),
+                child: const _Header(),
               ),
             ),
             stationsAsync.when(
@@ -99,11 +95,7 @@ Widget build(BuildContext context, WidgetRef ref) {
 }
 
 class _Header extends StatelessWidget {
-  final VoidCallback onRefresh;
-
-  const _Header({
-    required this.onRefresh,
-  });
+  const _Header();
 
   @override
   Widget build(BuildContext context) {
@@ -111,31 +103,43 @@ class _Header extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.graphic_eq_rounded,
-              color: AppTheme.primaryLight,
-              size: 32,
+            Container(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                color: AppTheme.primary.withOpacity(0.16),
+                borderRadius: BorderRadius.circular(18),
+              ),
+              child: const Icon(
+                Icons.radio_rounded,
+                color: AppTheme.primaryLight,
+                size: 30,
+              ),
             ),
-            const Spacer(),
-            IconButton(
-              onPressed: onRefresh,
-              icon: const Icon(Icons.refresh_rounded),
-              tooltip: 'Refresh stations',
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Wave Radio',
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Discover live radio worldwide.',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: AppTheme.textSecondary,
+                        ),
+                  ),
+                ],
+              ),
             ),
           ],
-        ),
-        const SizedBox(height: 18),
-        Text(
-          'Wave Radio',
-          style: Theme.of(context).textTheme.headlineLarge,
-        ),
-        const SizedBox(height: 8),
-        Text(
-          'Discover top live radio stations worldwide.',
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: AppTheme.textSecondary,
-              ),
         ),
         const SizedBox(height: 20),
         const StationSearchBar(),

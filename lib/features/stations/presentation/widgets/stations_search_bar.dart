@@ -136,10 +136,9 @@ class _StationSearchBarState extends ConsumerState<StationSearchBar> {
           child: Container(
             height: 56,
             constraints: const BoxConstraints(
-              minWidth: 92,
-              maxWidth: 122,
+              minWidth: 64,
             ),
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
             decoration: BoxDecoration(
               color: isWorldwide
                   ? AppTheme.card
@@ -153,27 +152,12 @@ class _StationSearchBarState extends ConsumerState<StationSearchBar> {
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.public_rounded,
-                  size: 20,
-                  color: isWorldwide
-                      ? AppTheme.textSecondary
-                      : AppTheme.primaryLight,
-                ),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    isWorldwide ? 'World' : selectedCountry.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: isWorldwide
-                          ? AppTheme.textSecondary
-                          : AppTheme.primaryLight,
-                      fontWeight:
-                          isWorldwide ? FontWeight.w500 : FontWeight.w700,
-                    ),
+                Text(
+                  selectedCountry.emoji,
+                  style: const TextStyle(
+                    fontSize: 22,
                   ),
                 ),
                 const SizedBox(width: 4),
