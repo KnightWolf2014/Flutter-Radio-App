@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:radio_app/core/theme/appTheme.dart';
-import 'package:radio_app/features/favorites/presentation/controllers/favoritesController.dart';
-import 'package:radio_app/features/player/presentation/controllers/playerController.dart';
-import 'package:radio_app/features/stations/presentation/widgets/stationCard.dart';
+import 'package:radio_app/core/theme/app_theme.dart';
+import 'package:radio_app/features/favorites/presentation/controllers/favorites_controller.dart';
+import 'package:radio_app/features/player/presentation/controllers/player_controller.dart';
+import 'package:radio_app/features/stations/presentation/widgets/station_card.dart';
 
 class FavoritesScreen extends ConsumerWidget {
   const FavoritesScreen({super.key});
@@ -54,7 +54,10 @@ class FavoritesScreen extends ConsumerWidget {
                       onTap: () {
                         ref
                             .read(playerControllerProvider.notifier)
-                            .playStation(station);
+                            .playStation(
+                              station,
+                              queue: favorites,
+                            );
                       },
                     );
                   },

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:radio_app/features/stations/models/radioStation.dart';
+import 'package:radio_app/features/stations/models/radio_station.dart';
 
 class FavoritesRepository {
   static const String _favoritesKey = 'favorite_stations';

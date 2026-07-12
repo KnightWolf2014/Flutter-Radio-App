@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:radio_app/core/theme/appTheme.dart';
-import 'package:radio_app/features/favorites/presentation/screens/favoritesScreen.dart';
-import 'package:radio_app/features/player/presentation/widgets/miniPlayer.dart';
-import 'package:radio_app/features/stations/presentation/screens/stationsScreen.dart';
+import 'package:radio_app/core/theme/app_theme.dart';
+import 'package:radio_app/features/favorites/presentation/screens/favorites_screen.dart';
+import 'package:radio_app/features/player/presentation/widgets/mini_player.dart';
+import 'package:radio_app/features/stations/presentation/screens/stations_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});

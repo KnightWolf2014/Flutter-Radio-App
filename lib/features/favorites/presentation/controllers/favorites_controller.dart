@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:radio_app/features/favorites/data/favoritesRepository.dart';
-import 'package:radio_app/features/stations/models/radioStation.dart';
+import 'package:radio_app/features/favorites/data/favorites_repository.dart';
+import 'package:radio_app/features/stations/models/radio_station.dart';
 
 final favoritesRepositoryProvider = Provider<FavoritesRepository>((ref) {
   return FavoritesRepository();

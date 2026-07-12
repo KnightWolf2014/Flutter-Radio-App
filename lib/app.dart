@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'core/theme/appTheme.dart';
-import 'features/home/presentation/screens/mainShell.dart';
+import 'core/theme/app_theme.dart';
+import 'features/home/presentation/screens/main_shell.dart';
 
 class RadioApp extends StatelessWidget {
   const RadioApp({super.key});
