@@ -68,11 +68,13 @@ class PlayerController extends Notifier<RadioPlayerState> {
 
     unawaited(_audioPlayer.setVolume(initialState.volume));
 
-    final playerStateSubscription =
-        _audioPlayer.playerStateStream.listen((playerState) {
+    final playerStateSubscription = _audioPlayer.playerStateStream.listen((
+      playerState,
+    ) {
       final processingState = playerState.processingState;
 
-      final isLoading = processingState == ProcessingState.loading ||
+      final isLoading =
+          processingState == ProcessingState.loading ||
           processingState == ProcessingState.buffering;
 
       state = state.copyWith(
@@ -99,7 +101,6 @@ class PlayerController extends Notifier<RadioPlayerState> {
     RadioStation station, {
     List<RadioStation> queue = const [],
   }) async {
-
     final effectiveQueue = queue.isNotEmpty ? queue : [station];
 
     final selectedIndex = effectiveQueue.indexWhere(
@@ -160,10 +161,30 @@ class PlayerController extends Notifier<RadioPlayerState> {
   Future<void> togglePlayPause() async {
     if (state.currentStation == null) return;
 
-    if (_audioPlayer.playing) {
+    if (_audioPlayer.playing || state.isPlaying) {
       await _audioPlayer.pause();
-    } else {
+
+      state = state.copyWith(isPlaying: false, isLoading: false);
+
+      return;
+    }
+
+    try {
+      state = state.copyWith(isLoading: true, clearError: true);
+
       await _audioPlayer.play();
+
+      state = state.copyWith(
+        isPlaying: true,
+        isLoading: false,
+        clearError: true,
+      );
+    } catch (_) {
+      state = state.copyWith(
+        isPlaying: false,
+        isLoading: false,
+        errorMessage: 'This station could not be played. Try another one.',
+      );
     }
   }
 
@@ -192,10 +213,7 @@ class PlayerController extends Notifier<RadioPlayerState> {
 
     final nextStation = state.stationQueue[state.currentIndex + 1];
 
-    await playStation(
-      nextStation,
-      queue: state.stationQueue,
-    );
+    await playStation(nextStation, queue: state.stationQueue);
   }
 
   Future<void> playPrevious() async {
@@ -203,18 +221,9 @@ class PlayerController extends Notifier<RadioPlayerState> {
 
     final previousStation = state.stationQueue[state.currentIndex - 1];
 
-    await playStation(
-      previousStation,
-      queue: state.stationQueue,
-    );
+    await playStation(previousStation, queue: state.stationQueue);
   }
-
-
-
 }
 
 final playerControllerProvider =
-    NotifierProvider<PlayerController, RadioPlayerState>(
-  PlayerController.new,
-);
-
+    NotifierProvider<PlayerController, RadioPlayerState>(PlayerController.new);

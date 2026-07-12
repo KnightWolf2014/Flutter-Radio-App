@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 
-import '../models/radio_station.dart';
+import 'package:radio_app/features/stations/models/radio_station.dart';
 
 class RadioBrowserApi {
   final Dio _dio;

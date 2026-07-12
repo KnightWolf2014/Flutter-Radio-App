@@ -1,14 +1,12 @@
-import '../models/radio_station.dart';
-import 'radio_browser_api.dart';
+import 'package:radio_app/features/stations/models/radio_station.dart';
+import 'package:radio_app/features/stations/data/radio_browser_api.dart';
 
 class StationsRepository {
   final RadioBrowserApi _api;
 
   const StationsRepository(this._api);
 
-  Future<List<RadioStation>> getTopStations({
-    String? countryCode,
-  }) {
+  Future<List<RadioStation>> getTopStations({String? countryCode}) {
     return _api.getTopStations(countryCode: countryCode);
   }
 
@@ -22,9 +20,6 @@ class StationsRepository {
       return getTopStations(countryCode: countryCode);
     }
 
-    return _api.searchStations(
-      query: cleanQuery,
-      countryCode: countryCode,
-    );
+    return _api.searchStations(query: cleanQuery, countryCode: countryCode);
   }
 }

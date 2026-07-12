@@ -1,97 +1,87 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../controllers/stations_provider.dart';
-import '../widgets/station_card.dart';
+import 'package:radio_app/core/theme/app_theme.dart';
+import 'package:radio_app/features/stations/presentation/controllers/stations_provider.dart';
+import 'package:radio_app/features/stations/presentation/widgets/station_card.dart';
 import 'package:radio_app/features/player/presentation/controllers/player_controller.dart';
 import 'package:radio_app/features/favorites/presentation/controllers/favorites_controller.dart';
 import 'package:radio_app/features/stations/presentation/widgets/stations_search_bar.dart';
 
-
 class StationsScreen extends ConsumerWidget {
   const StationsScreen({super.key});
 
-@override
-Widget build(BuildContext context, WidgetRef ref) {
-  final stationsAsync = ref.watch(stationsProvider);
-  final favoritesAsync = ref.watch(favoritesControllerProvider);
-  final favoriteStations = favoritesAsync.value ?? [];
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final stationsAsync = ref.watch(stationsProvider);
+    final favoritesAsync = ref.watch(favoritesControllerProvider);
+    final favoriteStations = favoritesAsync.value ?? [];
 
-  return Scaffold(
-    body: SafeArea(
-      child: RefreshIndicator(
-        onRefresh: () async {
-          ref.invalidate(stationsProvider);
-          await ref.read(stationsProvider.future);
-        },
-        child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
-              sliver: SliverToBoxAdapter(
-                child: const _Header(),
+    return Scaffold(
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: () async {
+            ref.invalidate(stationsProvider);
+            await ref.read(stationsProvider.future);
+          },
+          child: CustomScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+                sliver: SliverToBoxAdapter(child: const _Header()),
               ),
-            ),
-            stationsAsync.when(
-              loading: () => const SliverFillRemaining(
-                child: Center(
-                  child: CircularProgressIndicator(),
+              stationsAsync.when(
+                loading: () => const SliverFillRemaining(
+                  child: Center(child: CircularProgressIndicator()),
                 ),
-              ),
-              error: (error, stackTrace) => SliverFillRemaining(
-                child: _ErrorState(
-                  message: error.toString(),
-                  onRetry: () {
-                    ref.invalidate(stationsProvider);
-                  },
-                ),
-              ),
-              data: (stations) {
-                if (stations.isEmpty) {
-                  return const SliverFillRemaining(
-                    child: _EmptyState(),
-                  );
-                }
-
-                return SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                  sliver: SliverList.builder(
-                    itemCount: stations.length,
-                    itemBuilder: (context, index) {
-                      final station = stations[index];
-
-                      return StationCard(
-                        station: station,
-                        isFavorite: favoriteStations.any(
-                          (favorite) => favorite.id == station.id,
-                        ),
-                        onFavoritePressed: () {
-                          ref
-                              .read(favoritesControllerProvider.notifier)
-                              .toggleFavorite(station);
-                        },
-                        onTap: () {
-                          ref
-                              .read(playerControllerProvider.notifier)
-                              .playStation(
-                                station,
-                                queue: stations,
-                              );
-                        },
-                      );
+                error: (error, stackTrace) => SliverFillRemaining(
+                  child: _ErrorState(
+                    message: error.toString(),
+                    onRetry: () {
+                      ref.invalidate(stationsProvider);
                     },
                   ),
-                );
-              },
-            ),
-          ],
+                ),
+                data: (stations) {
+                  if (stations.isEmpty) {
+                    return const SliverFillRemaining(child: _EmptyState());
+                  }
+
+                  return SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                    sliver: SliverList.builder(
+                      itemCount: stations.length,
+                      itemBuilder: (context, index) {
+                        final station = stations[index];
+
+                        return StationCard(
+                          station: station,
+                          isFavorite: favoriteStations.any(
+                            (favorite) => favorite.id == station.id,
+                          ),
+                          onFavoritePressed: () {
+                            ref
+                                .read(favoritesControllerProvider.notifier)
+                                .toggleFavorite(station);
+                          },
+                          onTap: () {
+                            ref
+                                .read(playerControllerProvider.notifier)
+                                .playStation(station, queue: stations);
+                          },
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 }
 
 class _Header extends StatelessWidget {
@@ -109,7 +99,7 @@ class _Header extends StatelessWidget {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: AppTheme.primary.withOpacity(0.16),
+                color: AppTheme.primary.withValues(alpha: 0.16),
                 borderRadius: BorderRadius.circular(18),
               ),
               child: const Icon(
@@ -133,8 +123,8 @@ class _Header extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: AppTheme.textSecondary,
-                        ),
+                      color: AppTheme.textSecondary,
+                    ),
                   ),
                 ],
               ),
@@ -152,10 +142,7 @@ class _ErrorState extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
 
-  const _ErrorState({
-    required this.message,
-    required this.onRetry,
-  });
+  const _ErrorState({required this.message, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {

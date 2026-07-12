@@ -33,18 +33,16 @@ class MiniPlayer extends ConsumerWidget {
       decoration: BoxDecoration(
         color: AppTheme.card,
         borderRadius: BorderRadius.circular(26),
-        border: Border.all(
-          color: AppTheme.primary.withOpacity(0.22),
-        ),
+        border: Border.all(color: AppTheme.primary.withValues(alpha: 0.22)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.26),
+            color: Colors.black.withValues(alpha: 0.26),
             blurRadius: 24,
             offset: const Offset(0, 12),
           ),
         ],
       ),
-     child: Column(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (playerState.errorMessage != null && !playerState.isPlaying) ...[
@@ -59,9 +57,9 @@ class MiniPlayer extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     playerState.errorMessage!,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.orangeAccent,
-                        ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodySmall?.copyWith(color: Colors.orangeAccent),
                   ),
                 ),
               ],
@@ -91,8 +89,8 @@ class MiniPlayer extends ConsumerWidget {
                       Text(
                         'Connecting...',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppTheme.textSecondary,
-                            ),
+                          color: AppTheme.textSecondary,
+                        ),
                       )
                     else if (playerState.isPlaying)
                       const _LiveBars()
@@ -100,8 +98,8 @@ class MiniPlayer extends ConsumerWidget {
                       Text(
                         'Paused',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppTheme.textSecondary,
-                            ),
+                          color: AppTheme.textSecondary,
+                        ),
                       ),
                   ],
                 ),
@@ -115,14 +113,15 @@ class MiniPlayer extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               IconButton(
-                onPressed:
-                    playerState.hasPrevious ? playerController.playPrevious : null,
+                onPressed: playerState.hasPrevious
+                    ? playerController.playPrevious
+                    : null,
                 icon: Icon(
                   Icons.skip_previous_rounded,
                   size: 32,
                   color: playerState.hasPrevious
                       ? AppTheme.textPrimary
-                      : AppTheme.textSecondary.withOpacity(0.35),
+                      : AppTheme.textSecondary.withValues(alpha: 0.35),
                 ),
               ),
 
@@ -133,10 +132,7 @@ class MiniPlayer extends ConsumerWidget {
                 icon: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 220),
                   transitionBuilder: (child, animation) {
-                    return ScaleTransition(
-                      scale: animation,
-                      child: child,
-                    );
+                    return ScaleTransition(scale: animation, child: child);
                   },
                   child: Icon(
                     playerState.isPlaying
@@ -152,13 +148,15 @@ class MiniPlayer extends ConsumerWidget {
               const SizedBox(width: 4),
 
               IconButton(
-                onPressed: playerState.hasNext ? playerController.playNext : null,
+                onPressed: playerState.hasNext
+                    ? playerController.playNext
+                    : null,
                 icon: Icon(
                   Icons.skip_next_rounded,
                   size: 32,
                   color: playerState.hasNext
                       ? AppTheme.textPrimary
-                      : AppTheme.textSecondary.withOpacity(0.35),
+                      : AppTheme.textSecondary.withValues(alpha: 0.35),
                 ),
               ),
 
@@ -182,10 +180,7 @@ class MiniPlayer extends ConsumerWidget {
               IconButton(
                 visualDensity: VisualDensity.compact,
                 onPressed: playerController.decreaseVolume,
-                icon: const Icon(
-                  Icons.volume_down_rounded,
-                  size: 22,
-                ),
+                icon: const Icon(Icons.volume_down_rounded, size: 22),
               ),
               Expanded(
                 child: SliderTheme(
@@ -210,10 +205,7 @@ class MiniPlayer extends ConsumerWidget {
               IconButton(
                 visualDensity: VisualDensity.compact,
                 onPressed: playerController.increaseVolume,
-                icon: const Icon(
-                  Icons.volume_up_rounded,
-                  size: 22,
-                ),
+                icon: const Icon(Icons.volume_up_rounded, size: 22),
               ),
             ],
           ),
@@ -240,7 +232,7 @@ class _MiniPlayerStationLogo extends StatelessWidget {
       width: 52,
       height: 52,
       decoration: BoxDecoration(
-        color: AppTheme.primary.withOpacity(0.16),
+        color: AppTheme.primary.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(18),
       ),
       clipBehavior: Clip.antiAlias,
@@ -251,24 +243,17 @@ class _MiniPlayerStationLogo extends StatelessWidget {
             CachedNetworkImage(
               imageUrl: imageUrl,
               fit: BoxFit.cover,
-              errorWidget: (_, __, ___) => const Icon(
-                Icons.radio_rounded,
-                color: AppTheme.primaryLight,
-              ),
-              placeholder: (_, __) => const Icon(
-                Icons.radio_rounded,
-                color: AppTheme.primaryLight,
-              ),
+              errorWidget: (context, url, error) =>
+                  const Icon(Icons.radio_rounded, color: AppTheme.primaryLight),
+              placeholder: (context, url) =>
+                  const Icon(Icons.radio_rounded, color: AppTheme.primaryLight),
             )
           else
-            const Icon(
-              Icons.radio_rounded,
-              color: AppTheme.primaryLight,
-            ),
+            const Icon(Icons.radio_rounded, color: AppTheme.primaryLight),
 
           if (isLoading)
             Container(
-              color: Colors.black.withOpacity(0.35),
+              color: Colors.black.withValues(alpha: 0.35),
               child: const Center(
                 child: SizedBox(
                   width: 18,
@@ -349,9 +334,7 @@ class _LiveBarsState extends State<_LiveBars>
 class _AnimatedBar extends StatelessWidget {
   final double height;
 
-  const _AnimatedBar({
-    required this.height,
-  });
+  const _AnimatedBar({required this.height});
 
   @override
   Widget build(BuildContext context) {
@@ -396,15 +379,17 @@ class _AnimatedFavoriteButtonState extends State<_AnimatedFavoriteButton>
 
     _scaleAnimation = TweenSequence<double>([
       TweenSequenceItem(
-        tween: Tween(begin: 1.0, end: 1.35).chain(
-          CurveTween(curve: Curves.easeOutBack),
-        ),
+        tween: Tween(
+          begin: 1.0,
+          end: 1.35,
+        ).chain(CurveTween(curve: Curves.easeOutBack)),
         weight: 50,
       ),
       TweenSequenceItem(
-        tween: Tween(begin: 1.35, end: 1.0).chain(
-          CurveTween(curve: Curves.easeInOut),
-        ),
+        tween: Tween(
+          begin: 1.35,
+          end: 1.0,
+        ).chain(CurveTween(curve: Curves.easeInOut)),
         weight: 50,
       ),
     ]).animate(_controller);
@@ -430,18 +415,16 @@ class _AnimatedFavoriteButtonState extends State<_AnimatedFavoriteButton>
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 180),
           transitionBuilder: (child, animation) {
-            return ScaleTransition(
-              scale: animation,
-              child: child,
-            );
+            return ScaleTransition(scale: animation, child: child);
           },
           child: Icon(
             widget.isFavorite
                 ? Icons.favorite_rounded
                 : Icons.favorite_border_rounded,
             key: ValueKey(widget.isFavorite),
-            color:
-                widget.isFavorite ? Colors.pinkAccent : AppTheme.textSecondary,
+            color: widget.isFavorite
+                ? Colors.pinkAccent
+                : AppTheme.textSecondary,
             size: 28,
           ),
         ),

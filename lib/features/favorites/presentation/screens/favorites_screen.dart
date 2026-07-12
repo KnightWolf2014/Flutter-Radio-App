@@ -15,12 +15,9 @@ class FavoritesScreen extends ConsumerWidget {
 
     return SafeArea(
       child: favoritesAsync.when(
-        loading: () => const Center(
-          child: CircularProgressIndicator(),
-        ),
-        error: (error, stackTrace) => _FavoritesError(
-          message: error.toString(),
-        ),
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, stackTrace) =>
+            _FavoritesError(message: error.toString()),
         data: (favorites) {
           if (favorites.isEmpty) {
             return const _EmptyFavorites();
@@ -31,9 +28,7 @@ class FavoritesScreen extends ConsumerWidget {
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
                 sliver: SliverToBoxAdapter(
-                  child: _FavoritesHeader(
-                    totalFavorites: favorites.length,
-                  ),
+                  child: _FavoritesHeader(totalFavorites: favorites.length),
                 ),
               ),
               SliverPadding(
@@ -54,10 +49,7 @@ class FavoritesScreen extends ConsumerWidget {
                       onTap: () {
                         ref
                             .read(playerControllerProvider.notifier)
-                            .playStation(
-                              station,
-                              queue: favorites,
-                            );
+                            .playStation(station, queue: favorites);
                       },
                     );
                   },
@@ -74,31 +66,22 @@ class FavoritesScreen extends ConsumerWidget {
 class _FavoritesHeader extends StatelessWidget {
   final int totalFavorites;
 
-  const _FavoritesHeader({
-    required this.totalFavorites,
-  });
+  const _FavoritesHeader({required this.totalFavorites});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(
-          Icons.favorite_rounded,
-          color: Colors.pinkAccent,
-          size: 32,
-        ),
+        const Icon(Icons.favorite_rounded, color: Colors.pinkAccent, size: 32),
         const SizedBox(height: 18),
-        Text(
-          'Favorites',
-          style: Theme.of(context).textTheme.headlineLarge,
-        ),
+        Text('Favorites', style: Theme.of(context).textTheme.headlineLarge),
         const SizedBox(height: 8),
         Text(
           '$totalFavorites saved stations ready to play anytime.',
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: AppTheme.textSecondary,
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyLarge?.copyWith(color: AppTheme.textSecondary),
         ),
       ],
     );
@@ -130,9 +113,9 @@ class _EmptyFavorites extends StatelessWidget {
             Text(
               'Tap the heart icon on any station to save it here.',
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppTheme.textSecondary,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(color: AppTheme.textSecondary),
             ),
           ],
         ),
@@ -144,9 +127,7 @@ class _EmptyFavorites extends StatelessWidget {
 class _FavoritesError extends StatelessWidget {
   final String message;
 
-  const _FavoritesError({
-    required this.message,
-  });
+  const _FavoritesError({required this.message});
 
   @override
   Widget build(BuildContext context) {

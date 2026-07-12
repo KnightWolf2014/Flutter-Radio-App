@@ -23,8 +23,8 @@ class FavoritesController extends AsyncNotifier<List<RadioStation>> {
 
     final updatedFavorites = alreadyFavorite
         ? currentFavorites
-            .where((favorite) => favorite.id != station.id)
-            .toList()
+              .where((favorite) => favorite.id != station.id)
+              .toList()
         : [station, ...currentFavorites];
 
     state = AsyncData(updatedFavorites);
@@ -36,13 +36,11 @@ class FavoritesController extends AsyncNotifier<List<RadioStation>> {
   bool isFavorite(RadioStation station) {
     final currentFavorites = state.value ?? [];
 
-    return currentFavorites.any(
-      (favorite) => favorite.id == station.id,
-    );
+    return currentFavorites.any((favorite) => favorite.id == station.id);
   }
 }
 
 final favoritesControllerProvider =
     AsyncNotifierProvider<FavoritesController, List<RadioStation>>(
-  FavoritesController.new,
-);
+      FavoritesController.new,
+    );

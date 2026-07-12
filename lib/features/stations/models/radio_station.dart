@@ -35,7 +35,8 @@ class RadioStation {
           : json['streamUrl']?.toString() ?? rawUrl,
       favicon: json['favicon']?.toString() ?? '',
       country: json['country']?.toString() ?? '',
-      countryCode: json['countrycode']?.toString() ??
+      countryCode:
+          json['countrycode']?.toString() ??
           json['countryCode']?.toString() ??
           '',
       language: json['language']?.toString() ?? '',

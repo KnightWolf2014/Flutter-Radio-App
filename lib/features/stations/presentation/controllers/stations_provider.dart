@@ -37,8 +37,8 @@ class StationSearchQueryController extends Notifier<String> {
 
 final stationSearchQueryProvider =
     NotifierProvider<StationSearchQueryController, String>(
-  StationSearchQueryController.new,
-);
+      StationSearchQueryController.new,
+    );
 
 class CountryFilter {
   final String name;
@@ -87,8 +87,8 @@ class CountryFilterController extends Notifier<CountryFilter> {
 
 final countryFilterProvider =
     NotifierProvider<CountryFilterController, CountryFilter>(
-  CountryFilterController.new,
-);
+      CountryFilterController.new,
+    );
 
 final stationsProvider = FutureProvider.autoDispose<List<RadioStation>>((ref) {
   final repository = ref.watch(stationsRepositoryProvider);

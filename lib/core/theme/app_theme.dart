@@ -68,9 +68,7 @@ class AppTheme {
       cardTheme: CardThemeData(
         color: card,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
       bottomNavigationBarTheme: const BottomNavigationBarThemeData(
         backgroundColor: surface,
@@ -78,12 +76,8 @@ class AppTheme {
         unselectedItemColor: textSecondary,
         type: BottomNavigationBarType.fixed,
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: primary,
-      ),
-      iconTheme: const IconThemeData(
-        color: textPrimary,
-      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(color: primary),
+      iconTheme: const IconThemeData(color: textPrimary),
     );
   }
 }
