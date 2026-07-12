@@ -87,16 +87,22 @@ class MiniPlayer extends ConsumerWidget {
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 4),
-                    Text(
-                      playerState.isLoading
-                          ? 'Connecting...'
-                          : playerState.isPlaying
-                              ? 'Live now'
-                              : 'Paused',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppTheme.textSecondary,
-                          ),
-                    ),
+                    if (playerState.isLoading)
+                      Text(
+                        'Connecting...',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: AppTheme.textSecondary,
+                            ),
+                      )
+                    else if (playerState.isPlaying)
+                      const _LiveBars()
+                    else
+                      Text(
+                        'Paused',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: AppTheme.textSecondary,
+                            ),
+                      ),
                   ],
                 ),
               ),
@@ -124,12 +130,22 @@ class MiniPlayer extends ConsumerWidget {
 
               IconButton(
                 onPressed: playerController.togglePlayPause,
-                icon: Icon(
-                  playerState.isPlaying
-                      ? Icons.pause_circle_filled_rounded
-                      : Icons.play_circle_fill_rounded,
-                  color: AppTheme.primaryLight,
-                  size: 48,
+                icon: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  transitionBuilder: (child, animation) {
+                    return ScaleTransition(
+                      scale: animation,
+                      child: child,
+                    );
+                  },
+                  child: Icon(
+                    playerState.isPlaying
+                        ? Icons.pause_circle_filled_rounded
+                        : Icons.play_circle_fill_rounded,
+                    key: ValueKey(playerState.isPlaying),
+                    color: AppTheme.primaryLight,
+                    size: 48,
+                  ),
                 ),
               ),
 
@@ -148,19 +164,13 @@ class MiniPlayer extends ConsumerWidget {
 
               const SizedBox(width: 4),
 
-              IconButton(
+              _AnimatedFavoriteButton(
+                isFavorite: isFavorite,
                 onPressed: () {
                   ref
                       .read(favoritesControllerProvider.notifier)
                       .toggleFavorite(station);
                 },
-                icon: Icon(
-                  isFavorite
-                      ? Icons.favorite_rounded
-                      : Icons.favorite_border_rounded,
-                  color: isFavorite ? Colors.pinkAccent : AppTheme.textSecondary,
-                  size: 28,
-                ),
               ),
             ],
           ),
@@ -268,6 +278,173 @@ class _MiniPlayerStationLogo extends StatelessWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _LiveBars extends StatefulWidget {
+  const _LiveBars();
+
+  @override
+  State<_LiveBars> createState() => _LiveBarsState();
+}
+
+class _LiveBarsState extends State<_LiveBars>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 850),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Text(
+          'LIVE',
+          style: TextStyle(
+            color: AppTheme.primaryLight,
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 0.8,
+          ),
+        ),
+        const SizedBox(width: 8),
+        AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            final value = _controller.value;
+
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                _AnimatedBar(height: 6 + value * 10),
+                const SizedBox(width: 3),
+                _AnimatedBar(height: 14 - value * 8),
+                const SizedBox(width: 3),
+                _AnimatedBar(height: 8 + value * 7),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _AnimatedBar extends StatelessWidget {
+  final double height;
+
+  const _AnimatedBar({
+    required this.height,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 4,
+      height: height,
+      decoration: BoxDecoration(
+        color: AppTheme.primaryLight,
+        borderRadius: BorderRadius.circular(8),
+      ),
+    );
+  }
+}
+
+class _AnimatedFavoriteButton extends StatefulWidget {
+  final bool isFavorite;
+  final VoidCallback onPressed;
+
+  const _AnimatedFavoriteButton({
+    required this.isFavorite,
+    required this.onPressed,
+  });
+
+  @override
+  State<_AnimatedFavoriteButton> createState() =>
+      _AnimatedFavoriteButtonState();
+}
+
+class _AnimatedFavoriteButtonState extends State<_AnimatedFavoriteButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 260),
+    );
+
+    _scaleAnimation = TweenSequence<double>([
+      TweenSequenceItem(
+        tween: Tween(begin: 1.0, end: 1.35).chain(
+          CurveTween(curve: Curves.easeOutBack),
+        ),
+        weight: 50,
+      ),
+      TweenSequenceItem(
+        tween: Tween(begin: 1.35, end: 1.0).chain(
+          CurveTween(curve: Curves.easeInOut),
+        ),
+        weight: 50,
+      ),
+    ]).animate(_controller);
+  }
+
+  void _handleTap() {
+    _controller.forward(from: 0);
+    widget.onPressed();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: _handleTap,
+      icon: ScaleTransition(
+        scale: _scaleAnimation,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 180),
+          transitionBuilder: (child, animation) {
+            return ScaleTransition(
+              scale: animation,
+              child: child,
+            );
+          },
+          child: Icon(
+            widget.isFavorite
+                ? Icons.favorite_rounded
+                : Icons.favorite_border_rounded,
+            key: ValueKey(widget.isFavorite),
+            color:
+                widget.isFavorite ? Colors.pinkAccent : AppTheme.textSecondary,
+            size: 28,
+          ),
+        ),
       ),
     );
   }

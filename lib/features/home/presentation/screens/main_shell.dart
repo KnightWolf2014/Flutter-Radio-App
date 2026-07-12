@@ -29,7 +29,12 @@ class _MainShellState extends State<MainShell> {
               ],
             ),
           ),
-          const MiniPlayer(),
+          const AnimatedSwitcher(
+            duration: Duration(milliseconds: 260),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            child: MiniPlayer(),
+          ),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

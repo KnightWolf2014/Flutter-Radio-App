@@ -41,26 +41,30 @@ final stationSearchQueryProvider =
 );
 
 class CountryFilter {
-  final String label;
+  final String name;
+  final String emoji;
   final String? code;
 
   const CountryFilter({
-    required this.label,
+    required this.name,
+    required this.emoji,
     required this.code,
   });
+
+  String get label => '$emoji $name';
 }
 
 const countryFilters = [
-  CountryFilter(label: 'Worldwide', code: null),
-  CountryFilter(label: 'Spain', code: 'ES'),
-  CountryFilter(label: 'United States', code: 'US'),
-  CountryFilter(label: 'United Kingdom', code: 'GB'),
-  CountryFilter(label: 'France', code: 'FR'),
-  CountryFilter(label: 'Germany', code: 'DE'),
-  CountryFilter(label: 'Italy', code: 'IT'),
-  CountryFilter(label: 'Portugal', code: 'PT'),
-  CountryFilter(label: 'Japan', code: 'JP'),
-  CountryFilter(label: 'China', code: 'CN'),
+  CountryFilter(name: 'Worldwide', emoji: '🌍', code: null),
+  CountryFilter(name: 'Spain', emoji: '🇪🇸', code: 'ES'),
+  CountryFilter(name: 'United States', emoji: '🇺🇸', code: 'US'),
+  CountryFilter(name: 'United Kingdom', emoji: '🇬🇧', code: 'GB'),
+  CountryFilter(name: 'France', emoji: '🇫🇷', code: 'FR'),
+  CountryFilter(name: 'Germany', emoji: '🇩🇪', code: 'DE'),
+  CountryFilter(name: 'Italy', emoji: '🇮🇹', code: 'IT'),
+  CountryFilter(name: 'Portugal', emoji: '🇵🇹', code: 'PT'),
+  CountryFilter(name: 'Japan', emoji: '🇯🇵', code: 'JP'),
+  CountryFilter(name: 'China', emoji: '🇨🇳', code: 'CN'),
 ];
 
 class CountryFilterController extends Notifier<CountryFilter> {
